@@ -15,11 +15,11 @@ class Solution:
         # return round(your_answer, 5)
         
         z = np.dot(x, w) + b
+        
         if activation == "sigmoid":
             result = 1.0 / (1.0 + np.exp(-z))
-        elif activation == "relu": 
+        elif activation == "relu":
             result = max(0.0, z)
         else:
             result = z
-        
-        return round(float(result), 5)
+        return round(result, 5)
