@@ -7,7 +7,6 @@ class Solution(nn.Module):
         super().__init__()
         torch.manual_seed(0)
         # Layers: Embedding(vocabulary_size, 16) -> Linear(16, 1) -> Sigmoid
-        torch.manual_seed(0)
         self.embedding_layer = nn.Embedding(vocabulary_size, 16)
         self.linear_layer = nn.Linear(16, 1)
         self.sigmoid_layer = nn.Sigmoid()
