@@ -9,7 +9,6 @@ class SingleHeadAttention(nn.Module):
         torch.manual_seed(0)
         # Create three linear projections (Key, Query, Value) with bias=False
         # Instantiation order matters for reproducible weights: key, query, value
-        torch.manual_seed(0)
         self.key_gen = nn.Linear(embedding_dim, attention_dim, bias=False)
         self.query_gen = nn.Linear(embedding_dim, attention_dim, bias=False)
         self.value_gen = nn.Linear(embedding_dim, attention_dim, bias=False)
@@ -31,6 +30,7 @@ class SingleHeadAttention(nn.Module):
         scores = q @ torch.transpose(k, 1, 2)
         context_length, attention_dim = k.shape[1], k.shape[2]
         scores = scores / (attention_dim ** 0.5)
+
         # Causal mask: prevent attending to future tokens
         lower_triangular = torch.tril(torch.ones(context_length, context_length))
         mask = lower_triangular == 0
@@ -38,6 +38,3 @@ class SingleHeadAttention(nn.Module):
         scores = nn.functional.softmax(scores, dim=2)
         
         return torch.round(scores @ v, decimals=4)
-        
-
-
